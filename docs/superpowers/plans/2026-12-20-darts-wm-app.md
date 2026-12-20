@@ -233,3 +233,63 @@ export function usePoll<T>(load: () => Promise<T>, intervalMs: number | null, de
 - [ ] **Step 3:** `npm test && npm run build` → grün. Lighthouse-PWA-Prüfung des Builds mit Chromium: installierbar.
 - [ ] **Step 4:** Screenshots aller fünf Reiter (Mock-Daten, 390×844) prüfen gegen die Vorschau.
 - [ ] **Step 5:** Commit „PWA, Deployment, Anleitung“.
+
+---
+
+## Nachtrag 20.12.2026: Wikipedia statt Sofascore
+
+Sofascore sperrt Abrufe (403), odds-api.io hat keine Gratis-Schlüssel mehr. Leon: Quelle Wikipedia,
+Reiter Titelchancen entfällt. Task 2, 3 und 4 (Worker) entfallen; der Worker ist gelöscht.
+Format des Artikels „2027 PDC World Darts Championship“ (Fixture: `app/src/__tests__/fixtures/wiki-2026-12-20.txt`):
+
+- `==Schedule==`: je Tag `{{hidden begin|…|title=Sunday, 20 December 2026}}`, je Session eine Tabelle mit
+  Titel `'''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''` (Zeiten in GMT). Zeilen:
+  `| '''65''' || rowspan="4" | 2 || {{PDCFlag|Cor Dekker|avg=88.08|b=1}} || {{dart score|3|1}} || {{PDCFlag|Ian White|avg=88.76}} || {{dart score|3|0}} || …`
+  Rundenzelle nur in der ersten Zeile (rowspan). Runden `1 2 3 4 QF SF F`. Leere Spieler: `style="text-align:center;" |`.
+  Anzahl `Set N`-Spalten = Best of.
+- `==Draw==`: `===Finals===` mit `{{8TeamBracket` (RD1 Viertelfinale, RD2 Halbfinale, RD3 Finale),
+  danach 8 Sektionen `{{#invoke:bracket|16TeamBracket` (RD1–RD4 = Runde 1–4), Felder `RDn-seedNN`, `RDn-teamNN`, `RDn-scoreNN`.
+- `===List of qualifiers===`: `{{flagathlete|[[Link|Name]]|ENG}}` → Land je Name.
+
+### Task 10: Wikipedia-Leser
+
+**Files:** Create `app/src/wiki/parse.ts`; Test `app/src/__tests__/parse.test.ts`
+
+**Interfaces (Produces):**
+```ts
+export interface ScheduledMatch extends Match { no: number; bestOf: number | null; setLegs: [number, number][]; homeAvg: number | null; awayAvg: number | null }
+export interface ScheduleSession { date: string; label: 'Nachmittag' | 'Abend'; start: number; matches: ScheduledMatch[] }
+export interface Tournament { sessions: ScheduleSession[]; players: PlayerEntry[]; bracket: BracketRound[] }
+export function parseTournament(wikitext: string): Tournament;
+export function playerId(name: string): number; // FNV-1a 32 Bit über den Namen, stabil für Favoriten
+```
+- [ ] Tests mit der Fixture: 20.12. hat Nachmittag (Start 12:30 GMT) mit Spielen 65–68 und Abend mit 69–72; Spiel 65: Cor Dekker 3–1 Ian White, Sieger home, Average 88.08/88.76, Sätze [[3,0],[1,3],[3,2],[3,2]], bestOf 5, Runde r2, Status finished; Spiel 69: Doets–Scutt ohne Ergebnis → scheduled; Spiel 103 (28.12.): beide Spieler null; Spiel 127: Runde f, bestOf 13.
+- [ ] Teilnehmer: 128 Spieler; Littler Setzplatz 1, ENG; Gerwyn Price ausgeschieden in r1; Joe Cullen ausgeschieden in r2 (Verlierer Spiel 68); Ungesetzte haben seed null.
+- [ ] Turnierbaum: r1 hat 64 Matches in Turnierbaum-Reihenfolge (erstes: Littler 3–0 Kist), r2 32, r3 16, af 8, vf 4, hf 2, f 1; offene Plätze → Spieler null; currentRound r2.
+- [ ] Robustheit: leerer Text → leere Listen, kein Fehler.
+
+### Task 11: Wikipedia-Abruf und Ableitungen
+
+**Files:** Create `app/src/wiki/source.ts`, `app/src/wiki/derive.ts`; Modify `app/src/api.ts`; Tests `app/src/__tests__/derive.test.ts`, `api.test.ts`
+
+**Interfaces:**
+```ts
+// derive.ts
+export function toDay(t: Tournament, date: string): DayResponse;
+export function toLive(t: Tournament, now: number): LiveResponse;
+export function markCurrent(t: Tournament, now: number): Tournament; // erstes offenes Spiel einer laufenden Session (Start ≤ now < Start + 6 h) → status 'live'
+// source.ts
+export async function fetchWikitext(): Promise<{ text: string; revision: number }>; // api.php?action=query&prop=revisions&rvprop=content|timestamp&rvslots=main&titles=2027_PDC_World_Darts_Championship&format=json&formatversion=2&origin=*
+// api.ts
+export function createApi(mode: 'mock' | 'wikipedia', now?: () => number): Api; // ein gemeinsamer Abruf, 60 s im Speicher
+```
+- Live: `homeLegs/awayLegs` = Legs des laufenden Satzes; `stats` = Average und je Satz eine Zeile „Satz N“; Rest/Werfer null.
+- `updatedAt` = Zeitpunkt der letzten Wikipedia-Bearbeitung.
+- Abrufintervall in den Reitern: 120 s.
+- Modus: `import.meta.env.VITE_DATA === 'mock'` → Beispieldaten, sonst Wikipedia.
+
+### Task 12: Oberfläche an Wikipedia-Daten anpassen
+
+- Spielplan: Tage aus den Daten statt fester Liste; Zeitspalte zeigt Spielnummer, Session-Kopf die Startzeit (Berlin).
+- Live: „Jetzt am Board“ auch ohne Zwischenstand; Quelle „Wikipedia · Stand HH:MM“.
+- README und Einstellungen: Quelle Wikipedia, kein Cloudflare-Schritt.
