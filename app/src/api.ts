@@ -15,9 +15,9 @@ export interface Api {
 
 export type DataMode = 'mock' | 'wikipedia';
 
-const CACHE_MS = 60_000;
+const CACHE_MS = 120_000;
 
-/** mode 'wikipedia': ein gemeinsamer Abruf für alle Reiter, höchstens alle 60 s. */
+/** mode 'wikipedia': ein gemeinsamer Abruf für alle Reiter, höchstens alle 2 Minuten. */
 export function createApi(mode: DataMode, now: () => number = Date.now): Api {
   if (mode === 'mock') {
     return {

@@ -13,7 +13,7 @@ direkt im Browser. Es gibt keinen eigenen Server.
 - Freiwillige tragen Ergebnisse, Satz- und Leg-Stände sowie Averages ein, meist wenige Minuten nach Spielende.
 - Während eines Spiels zeigt der Live-Reiter das Match, das laut Spielplan gerade läuft.
   Einen Zwischenstand gibt es nur, wenn ihn jemand schon eingetragen hat.
-- Die App fragt Wikipedia höchstens einmal pro Minute ab.
+- Die App fragt Wikipedia höchstens alle 2 Minuten ab.
 - Inhalte von Wikipedia stehen unter CC BY-SA 4.0.
 
 ## Veröffentlichen auf GitHub Pages (einmalig)

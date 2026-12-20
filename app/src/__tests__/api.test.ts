@@ -23,7 +23,10 @@ describe('createApi wikipedia', () => {
     expect((await api.getLive()).live?.home?.name).toBe('Kevin Doets');
     expect((await api.getBracket()).rounds.length).toBe(7);
     expect(f).toHaveBeenCalledTimes(1);
-    now += 61_000;
+    now += 119_000;
+    await api.getLive();
+    expect(f).toHaveBeenCalledTimes(1);
+    now += 2_000;
     await api.getLive();
     expect(f).toHaveBeenCalledTimes(2);
   });
