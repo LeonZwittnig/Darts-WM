@@ -74,18 +74,27 @@ function Stats(props: { m: LiveMatch }) {
   );
 }
 
-function NextList(props: { next: Match[]; favs: Set<number>; title: string; today: string }) {
+function NextList(props: { next: Match[]; favs: Set<number>; title: string; today: string; after: number | null }) {
   if (props.next.length === 0) return null;
+  // Wikipedia kennt nur den Beginn der Session. Folgespiele derselben Session heißen „danach“.
+  let prev = props.after;
   return (
     <section class="card">
       <h2>{props.title}</h2>
-      {props.next.map((m) => (
+      {props.next.map((m) => {
+        const same = m.start === prev;
+        prev = m.start;
+        return (
         <div class="next-row" key={m.id}>
-          <span class="next-time">{fmtTime(m.start)}{berlinDate(m.start) !== props.today && <small>{fmtDay(m.start)}</small>}</span>
+          <span class="next-time">
+            {same ? <span class="after">danach</span> : fmtTime(m.start)}
+            {!same && berlinDate(m.start) !== props.today && <small>{fmtDay(m.start)}</small>}
+          </span>
           <span class="next-label">{pairName(m)}</span>
           {[m.home, m.away].some((p) => p && props.favs.has(p.id)) && <StarMark size={16} />}
         </div>
-      ))}
+        );
+      })}
     </section>
   );
 }
@@ -114,7 +123,7 @@ export function Live(props: { api?: Api; now?: () => number }) {
           </p>
         </section>
       )}
-      <NextList next={data.next} favs={favs} today={today} title={data.live ? 'Als Nächstes' : 'Die nächsten Matches'} />
+      <NextList next={data.next} favs={favs} today={today} title={data.live ? 'Als Nächstes' : 'Die nächsten Matches'} after={data.live?.start ?? null} />
       <p class="source">Quelle: Wikipedia · Stand {fmtTime(data.updatedAt)} Uhr</p>
     </div>
   );

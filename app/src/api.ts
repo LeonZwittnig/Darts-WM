@@ -3,7 +3,7 @@ import * as mock from './mock';
 import { wmDays } from './dates';
 import { fetchWikitext } from './wiki/source';
 import { parseTournament, type Tournament } from './wiki/parse';
-import { days, toDay, toLive } from './wiki/derive';
+import { days, toBracket, toDay, toLive } from './wiki/derive';
 
 export interface Api {
   getDays(): Promise<string[]>;
@@ -41,13 +41,10 @@ export function createApi(mode: DataMode, now: () => number = Date.now): Api {
 
   return {
     getDays: async () => days((await load()).t),
-    getDay: async (date) => { const { t, revision } = await load(); return toDay(t, date, revision); },
+    getDay: async (date) => { const { t, revision } = await load(); return toDay(t, date, revision, now()); },
     getLive: async () => { const { t, revision } = await load(); return toLive(t, now(), revision); },
     getPlayers: async () => { const { t, revision } = await load(); return { players: t.players, updatedAt: revision }; },
-    getBracket: async () => {
-      const { t, revision } = await load();
-      return { rounds: t.bracket, currentRound: t.currentRound, updatedAt: revision };
-    },
+    getBracket: async () => { const { t, revision } = await load(); return toBracket(t, now(), revision); },
   };
 }
 

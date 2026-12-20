@@ -51,6 +51,13 @@ describe('Live', () => {
     expect(await screen.findByText('Quelle: Wikipedia · Stand 19:05 Uhr')).toBeTruthy();
   });
 
+  it('zeigt bei Folgespielen derselben Session „danach“ statt einer Uhrzeit', async () => {
+    const l = mock.live();
+    const next = [{ ...l.next[0], start: l.live!.start }, { ...l.next[1], start: l.live!.start }];
+    render(<Live api={withLive({ ...l, next })} />);
+    expect((await screen.findAllByText('danach')).length).toBe(2);
+  });
+
   it('zeigt ohne laufendes und ohne geplantes Match einen klaren Hinweis', async () => {
     render(<Live api={withLive({ live: null, next: [], updatedAt: 1 })} />);
     expect(await screen.findByText('Gerade läuft kein Match.')).toBeTruthy();

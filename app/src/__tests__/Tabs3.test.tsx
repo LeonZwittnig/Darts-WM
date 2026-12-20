@@ -57,6 +57,11 @@ describe('Turnierbaum', () => {
     expect(screen.getByRole('button', { name: '3. Runde' }).getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('nennt bei geplanten Spielen den Beginn der Session', async () => {
+    wrap(<Bracket api={api} />);
+    expect(await screen.findByText('So. 20.12., ab 21:00 Uhr')).toBeTruthy();
+  });
+
   it('zeigt offene Gegner als „Noch offen“', async () => {
     wrap(<Bracket api={api} />);
     await screen.findByText('Rob Cross');

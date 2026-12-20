@@ -29,14 +29,19 @@ describe('markCurrent', () => {
 
 describe('toDay', () => {
   it('liefert die Sessions eines Tages', () => {
-    const d = toDay(base, '2026-12-20', 5);
+    const d = toDay(base, '2026-12-20', 5, at(11));
     expect(d.sessions.map((s) => s.label)).toEqual(['Nachmittag', 'Abend']);
     expect(nos(d.sessions[1].matches)).toEqual([69, 70, 71, 72]);
     expect(d.updatedAt).toBe(5);
   });
 
+  it('markiert das laufende Spiel auch in der Tagesansicht', () => {
+    const d = toDay(base, '2026-12-20', 5, at(19, 30));
+    expect(d.sessions[1].matches.map((m) => m.status)).toEqual(['live', 'scheduled', 'scheduled', 'scheduled']);
+  });
+
   it('liefert für einen spielfreien Tag keine Sessions', () => {
-    expect(toDay(base, '2026-12-25', 5).sessions).toEqual([]);
+    expect(toDay(base, '2026-12-25', 5, at(11)).sessions).toEqual([]);
   });
 });
 

@@ -28,6 +28,14 @@ describe('createApi wikipedia', () => {
     expect(f).toHaveBeenCalledTimes(2);
   });
 
+  it('markiert das laufende Spiel auch im Turnierbaum', async () => {
+    vi.stubGlobal('fetch', async () => wikiResponse());
+    const api = createApi('wikipedia', () => Date.UTC(2026, 11, 20, 19, 30));
+    const r2 = (await api.getBracket()).rounds.find((r) => r.key === 'r2')!;
+    expect(r2.matches.find((m) => m.id === 69)?.status).toBe('live');
+    expect(r2.matches.find((m) => m.id === 70)?.status).toBe('scheduled');
+  });
+
   it('wirft bei einem Abruffehler', async () => {
     vi.stubGlobal('fetch', async () => new Response('x', { status: 503 }));
     await expect(createApi('wikipedia').getLive()).rejects.toThrow();

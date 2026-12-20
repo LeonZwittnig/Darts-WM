@@ -1,5 +1,5 @@
 // Leitet aus dem gelesenen Turnier die Ansichten der App ab.
-import type { DayResponse, LiveMatch, LiveResponse, LiveStat } from '../../../shared/api';
+import type { BracketResponse, DayResponse, LiveMatch, LiveResponse, LiveStat } from '../../../shared/api';
 import type { ScheduledMatch, Tournament } from './parse';
 
 const SIX_HOURS = 6 * 3600_000;
@@ -22,11 +22,23 @@ export function markCurrent(t: Tournament, now: number): Tournament {
   return { ...t, sessions };
 }
 
+/** Turnierbaum mit dem aktuellen Live-Status aus dem Spielplan. */
+export function toBracket(t0: Tournament, now: number, updatedAt: number): BracketResponse {
+  const t = markCurrent(t0, now);
+  const live = new Set(t.sessions.flatMap((s) => s.matches).filter((m) => m.status === 'live').map((m) => m.id));
+  const rounds = t.bracket.map((r) => ({
+    ...r,
+    matches: r.matches.map((m) => (live.has(m.id) && m.status === 'scheduled' ? { ...m, status: 'live' as const } : m)),
+  }));
+  return { rounds, currentRound: t.currentRound, updatedAt };
+}
+
 export function days(t: Tournament): string[] {
   return [...new Set(t.sessions.map((s) => s.date))].sort();
 }
 
-export function toDay(t: Tournament, date: string, updatedAt: number): DayResponse {
+export function toDay(t0: Tournament, date: string, updatedAt: number, now: number): DayResponse {
+  const t = markCurrent(t0, now);
   return {
     date,
     sessions: t.sessions.filter((s) => s.date === date).map((s) => ({ label: s.label, matches: s.matches })),
