@@ -1,6 +1,0 @@
-name = "darts-wm"
-main = "src/index.ts"
-compatibility_date = "2026-12-01"
-
-[vars]
-ALLOWED_ORIGINS = "https://leonzwittnig.github.io,http://localhost:5173"

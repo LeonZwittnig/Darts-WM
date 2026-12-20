@@ -138,17 +138,6 @@ h1, h2, p { margin: 0; }
 .player.out .pn { color: var(--out); font-weight: 500; }
 .player.out .seed { color: var(--out); }
 
-/* Titelchancen */
-.odds-row { padding: 10px 0; }
-.odds-row + .odds-row { border-top: 1px solid var(--line); }
-.odds-top { display: flex; align-items: baseline; gap: 10px; }
-.odds-top .rk { width: 20px; font-family: var(--num); font-size: 18px; font-weight: 700; color: var(--muted); }
-.odds-top .on { flex: 1; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-.odds-top .pc { font-family: var(--num); font-size: 22px; font-weight: 700; color: var(--head); }
-.odds-row.fav .on { color: var(--accent); }
-.track { margin: 6px 0 0 30px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
-.fill { height: 6px; background: var(--accent); border-radius: 3px; }
-
 /* Turnierbaum */
 .bracket { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
 .pair { display: flex; align-items: stretch; }

@@ -1,5 +1,5 @@
 // Beispieldaten für Entwicklung und Screenshots. Keine echten Ergebnisse.
-import type { BracketResponse, DayResponse, LiveResponse, Match, OddsResponse, PlayerEntry, PlayersResponse, RoundKey } from '../../shared/api';
+import type { BracketResponse, DayResponse, LiveResponse, Match, PlayerEntry, PlayersResponse, RoundKey } from '../../shared/api';
 
 const P: PlayerEntry[] = [
   [1, 'Luke Littler', 'ENG', 1, null], [2, 'Luke Humphries', 'ENG', 2, null], [3, 'Michael van Gerwen', 'NED', 3, null],
@@ -77,12 +77,4 @@ export function bracket(): BracketResponse {
     currentRound: 'r3',
     updatedAt: Date.now(),
   };
-}
-
-export function odds(): OddsResponse {
-  const e: [number | null, string, number][] = [
-    [1, 'Luke Littler', 36], [2, 'Luke Humphries', 11], [3, 'Michael van Gerwen', 8], [8, 'Gian van Veen', 7],
-    [4, 'Gerwyn Price', 6], [5, 'Stephen Bunting', 4], [7, 'Jonny Clayton', 3], [16, 'Martin Schindler', 2], [14, 'Damon Heta', 2],
-  ];
-  return { entries: e.map(([playerId, name, percent]) => ({ playerId, name, percent })), bookmakers: 6, source: 'odds-api.io', updatedAt: Date.now() };
 }

@@ -1,9 +1,9 @@
 {
   "name": "darts-wm",
   "private": true,
-  "workspaces": ["app", "worker"],
+  "workspaces": ["app"],
   "scripts": {
-    "test": "npm test -w worker && npm test -w app",
+    "test": "npm test -w app",
     "build": "npm run build -w app"
   }
 }

@@ -1,4 +1,4 @@
-import type { BracketResponse, DayResponse, LiveResponse, OddsResponse, PlayersResponse } from '../../shared/api';
+import type { BracketResponse, DayResponse, LiveResponse, PlayersResponse } from '../../shared/api';
 import * as mock from './mock';
 
 export interface Api {
@@ -6,7 +6,6 @@ export interface Api {
   getLive(): Promise<LiveResponse>;
   getPlayers(): Promise<PlayersResponse>;
   getBracket(): Promise<BracketResponse>;
-  getOdds(): Promise<OddsResponse>;
 }
 
 /** base = Worker-Adresse oder 'mock' für Beispieldaten ohne Netz. */
@@ -17,7 +16,6 @@ export function createApi(base: string): Api {
       getLive: async () => mock.live(),
       getPlayers: async () => mock.players(),
       getBracket: async () => mock.bracket(),
-      getOdds: async () => mock.odds(),
     };
   }
   const get = async <T>(path: string): Promise<T> => {
@@ -30,7 +28,6 @@ export function createApi(base: string): Api {
     getLive: () => get('/api/live'),
     getPlayers: () => get('/api/players'),
     getBracket: () => get('/api/bracket'),
-    getOdds: () => get('/api/odds'),
   };
 }
 

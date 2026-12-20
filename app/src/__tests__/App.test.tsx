@@ -9,10 +9,10 @@ describe('App-Hülle', () => {
   beforeEach(() => { localStorage.clear(); location.hash = ''; });
   afterEach(cleanup);
 
-  it('zeigt fünf Reiter in fester Reihenfolge', () => {
+  it('zeigt vier Reiter in fester Reihenfolge', () => {
     render(<App />);
     const labels = screen.getAllByRole('button').filter((b) => b.closest('nav')).map((b) => b.textContent);
-    expect(labels).toEqual(['Live', 'Spielplan', 'Rangliste', 'Titelchancen', 'Turnierbaum']);
+    expect(labels).toEqual(['Live', 'Spielplan', 'Rangliste', 'Turnierbaum']);
   });
 
   it('wechselt per Klick auf Spielplan Hash und Titel', () => {

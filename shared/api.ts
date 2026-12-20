@@ -49,11 +49,3 @@ export interface PlayersResponse { players: PlayerEntry[]; updatedAt: number }
 // Reihenfolge der Matches: Paare (0,1), (2,3) … speisen die nächste Runde.
 export interface BracketRound { key: RoundKey; matches: Match[] }
 export interface BracketResponse { rounds: BracketRound[]; currentRound: RoundKey; updatedAt: number }
-
-export interface OddsEntry { playerId: number | null; name: string; percent: number }
-export interface OddsResponse {
-  entries: OddsEntry[];
-  bookmakers: number;
-  source: 'sofascore' | 'odds-api.io';
-  updatedAt: number;
-}

@@ -1,7 +1,6 @@
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/preact';
 import { Ranking } from '../tabs/Ranking';
-import { Odds } from '../tabs/Odds';
 import { Bracket } from '../tabs/Bracket';
 import { FavoritesProvider } from '../favorites';
 import { createApi } from '../api';
@@ -46,24 +45,6 @@ describe('Rangliste', () => {
     await screen.findByText('Luke Littler');
     fireEvent.click(screen.getByRole('button', { name: 'Als Favorit markieren: Luke Littler' }));
     expect(JSON.parse(localStorage.getItem('dwm.favorites')!)).toEqual([1]);
-  });
-});
-
-describe('Titelchancen', () => {
-  afterEach(cleanup);
-
-  it('zeigt den Hinweis mit der Zahl der Anbieter', async () => {
-    wrap(<Odds api={api} />);
-    expect(await screen.findByText('Durchschnitt aus 6 Wettanbietern. Die Marge der Anbieter ist herausgerechnet. Nur zur Übersicht, keine Wettempfehlung.')).toBeTruthy();
-  });
-
-  it('zeichnet Balken relativ zum Höchstwert', async () => {
-    const { container } = wrap(<Odds api={api} />);
-    await screen.findByText('Luke Littler');
-    const fills = container.querySelectorAll<HTMLElement>('.fill');
-    expect(fills[0].style.width).toBe('100%');
-    expect(fills[1].style.width).toBe('30.6%');
-    expect(screen.getByText('36 %')).toBeTruthy();
   });
 });
 

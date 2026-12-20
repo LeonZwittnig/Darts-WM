@@ -22,7 +22,7 @@ export function Settings(props: { scheme: SchemeId; onPick(id: SchemeId): void; 
           );
         })}
       </fieldset>
-      <p class="note">Daten: Sofascore (inoffiziell) · Titelchancen: Durchschnitt mehrerer Wettanbieter. Alle Angaben ohne Gewähr.</p>
+      <p class="note">Daten: Wikipedia, gepflegt von Freiwilligen. Alle Angaben ohne Gewähr.</p>
     </div>
   );
 }
