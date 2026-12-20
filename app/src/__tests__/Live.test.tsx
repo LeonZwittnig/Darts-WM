@@ -38,6 +38,19 @@ describe('Live', () => {
     expect(screen.getByText('Luke Littler – Gabriel Clemens')).toBeTruthy();
   });
 
+  it('erklärt fehlenden Zwischenstand bei einem Match laut Spielplan', async () => {
+    const l = mock.live();
+    const api = withLive({ ...l, live: { ...l.live!, homeSets: 0, awaySets: 0, homeLegs: 0, awayLegs: 0, homeRest: null, awayRest: null, thrower: null, stats: [] } });
+    render(<Live api={api} />);
+    expect(await screen.findByText('Zwischenstand folgt, sobald Wikipedia ihn einträgt.')).toBeTruthy();
+  });
+
+  it('nennt Wikipedia als Quelle mit Stand der letzten Bearbeitung', async () => {
+    const l = mock.live();
+    render(<Live api={withLive({ ...l, updatedAt: Date.UTC(2026, 11, 20, 18, 5) })} />);
+    expect(await screen.findByText('Quelle: Wikipedia · Stand 19:05 Uhr')).toBeTruthy();
+  });
+
   it('zeigt ohne laufendes und ohne geplantes Match einen klaren Hinweis', async () => {
     render(<Live api={withLive({ live: null, next: [], updatedAt: 1 })} />);
     expect(await screen.findByText('Gerade läuft kein Match.')).toBeTruthy();

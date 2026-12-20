@@ -42,6 +42,9 @@ function Scoreboard(props: { m: LiveMatch; favs: Set<number> }) {
         <Row p={m.home} sets={m.homeSets} legs={m.homeLegs} rest={m.homeRest} throws={m.thrower === 'home'} showRest={showRest} fav={!!m.home && favs.has(m.home.id)} />
         <Row p={m.away} sets={m.awaySets} legs={m.awayLegs} rest={m.awayRest} throws={m.thrower === 'away'} showRest={showRest} fav={!!m.away && favs.has(m.away.id)} />
       </div>
+      {m.stats.length === 0 && !m.homeSets && !m.awaySets && !m.homeLegs && !m.awayLegs && (
+        <p class="live-foot">Zwischenstand folgt, sobald Wikipedia ihn einträgt.</p>
+      )}
       {thrower && (
         <p class="live-foot">
           {thrower.name} wirft{m.currentSet !== null ? ` · ${m.currentSet}. Satz` : ''}{leg !== null ? `, Leg ${leg}` : ''}
@@ -112,7 +115,7 @@ export function Live(props: { api?: Api; now?: () => number }) {
         </section>
       )}
       <NextList next={data.next} favs={favs} today={today} title={data.live ? 'Als Nächstes' : 'Die nächsten Matches'} />
-      <p class="source">Quelle: Sofascore · Stand {lastOk ? fmtTime(lastOk) : '–'} Uhr</p>
+      <p class="source">Quelle: Wikipedia · Stand {fmtTime(data.updatedAt)} Uhr</p>
     </div>
   );
 }

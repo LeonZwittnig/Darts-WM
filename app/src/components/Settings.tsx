@@ -1,4 +1,5 @@
 import { SCHEMES, type SchemeId } from '../theme';
+import { WIKI_PAGE } from '../wiki/source';
 
 export function Settings(props: { scheme: SchemeId; onPick(id: SchemeId): void; onClose(): void }) {
   return (
@@ -22,7 +23,10 @@ export function Settings(props: { scheme: SchemeId; onPick(id: SchemeId): void; 
           );
         })}
       </fieldset>
-      <p class="note">Daten: Wikipedia, gepflegt von Freiwilligen. Alle Angaben ohne Gewähr.</p>
+      <p class="note">
+        Daten: <a href={WIKI_PAGE} target="_blank" rel="noopener noreferrer">Wikipedia-Artikel zur WM</a> (CC BY-SA 4.0),
+        gepflegt von Freiwilligen. Ergebnisse erscheinen meist wenige Minuten nach Spielende. Alle Angaben ohne Gewähr.
+      </p>
     </div>
   );
 }

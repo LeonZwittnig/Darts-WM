@@ -1,63 +1,28 @@
 # Darts-WM 2027
 
 Web-App zum Verfolgen der PDC-Darts-WM 2027 (11.12.2026 – 03.01.2027).
-Fünf Reiter: **Live**, **Spielplan**, **Rangliste**, **Titelchancen**, **Turnierbaum**.
+Vier Reiter: **Live**, **Spielplan**, **Rangliste**, **Turnierbaum**.
 Favoriten setzt du mit dem Stern. Das Farbschema wählst du über das Zahnrad oben rechts.
 
-## Aufbau
+## Datenquelle
 
-```
-Handy (Web-App auf GitHub Pages)  →  Cloudflare Worker  →  Sofascore
-                                                         →  odds-api.io (optional, Titelchancen)
-```
+Die App liest den Wikipedia-Artikel
+[2027 PDC World Darts Championship](https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship)
+direkt im Browser. Es gibt keinen eigenen Server.
 
-- `app/` – die Web-App (Preact, Vite).
-- `worker/` – der Cloudflare Worker. Er holt die Daten und wandelt sie in ein eigenes Format um.
-- `shared/api.ts` – das gemeinsame Datenformat.
+- Freiwillige tragen Ergebnisse, Satz- und Leg-Stände sowie Averages ein, meist wenige Minuten nach Spielende.
+- Während eines Spiels zeigt der Live-Reiter das Match, das laut Spielplan gerade läuft.
+  Einen Zwischenstand gibt es nur, wenn ihn jemand schon eingetragen hat.
+- Die App fragt Wikipedia höchstens einmal pro Minute ab.
+- Inhalte von Wikipedia stehen unter CC BY-SA 4.0.
 
-Die Live-Daten kommen inoffiziell von Sofascore. Sie können ohne Vorwarnung ausfallen.
-Die App zeigt dann den letzten bekannten Stand und einen Hinweis.
-
-## Einrichten (einmalig)
-
-### 1. Cloudflare Worker veröffentlichen
-
-1. Lege ein kostenloses Konto an: https://dash.cloudflare.com/sign-up
-2. Öffne ein Terminal im Ordner dieses Projekts.
-3. Installiere die Abhängigkeiten:
-   ```
-   npm install
-   ```
-4. Melde dich bei Cloudflare an. Ein Browserfenster öffnet sich:
-   ```
-   npx wrangler login
-   ```
-5. Veröffentliche den Worker:
-   ```
-   npm run deploy -w worker
-   ```
-6. Notiere die Adresse, die am Ende erscheint. Sie sieht so aus:
-   `https://darts-wm.<dein-name>.workers.dev`
-
-### 2. Optional: Schlüssel für die Titelchancen
-
-Nur nötig, wenn Sofascore keine Turniersieger-Quoten liefert.
-
-1. Registriere dich kostenlos bei https://odds-api.io und kopiere deinen API-Schlüssel.
-2. Hinterlege ihn als Geheimnis im Worker:
-   ```
-   cd worker && npx wrangler secret put ODDS_API_KEY
-   ```
-
-### 3. Web-App auf GitHub Pages veröffentlichen
+## Veröffentlichen auf GitHub Pages (einmalig)
 
 1. Öffne auf GitHub: **Settings → Pages**. Wähle bei **Source** den Eintrag **GitHub Actions**.
-2. Öffne **Settings → Secrets and variables → Actions → Variables**.
-   Lege die Variable `VITE_API_BASE` an. Wert: die Worker-Adresse aus Schritt 1.6.
-3. Führe den Code auf `main` zusammen. Die Aktion „App auf GitHub Pages veröffentlichen“ startet von selbst.
-4. Die App liegt danach unter: https://leonzwittnig.github.io/darts-wm/
+2. Führe den Code auf `main` zusammen. Die Aktion „App auf GitHub Pages veröffentlichen“ startet von selbst.
+3. Die App liegt danach unter: https://leonzwittnig.github.io/darts-wm/
 
-### 4. App auf dem Android-Handy installieren
+## App auf dem Android-Handy installieren
 
 1. Öffne https://leonzwittnig.github.io/darts-wm/ in Chrome.
 2. Tippe auf das Menü (⋮) → **Zum Startbildschirm hinzufügen** → **Installieren**.
@@ -67,13 +32,10 @@ Nur nötig, wenn Sofascore keine Turniersieger-Quoten liefert.
 
 ```
 npm install
-npm test                 # alle Tests
-npm run dev -w app       # App mit Beispieldaten auf http://localhost:5173/darts-wm/
-npm run dev -w worker    # Worker lokal auf http://localhost:8787
+npm test                    # alle Tests
+npm run dev -w app          # App mit echten Wikipedia-Daten: http://localhost:5173/darts-wm/
+npm run dev:mock -w app     # App mit Beispieldaten
 ```
 
-Ohne `VITE_API_BASE` nutzt die App Beispieldaten. Für echte Daten im lokalen Test:
-
-```
-VITE_API_BASE=http://localhost:8787 npm run dev -w app
-```
+Die Datei `app/src/__tests__/fixtures/wiki-2026-12-20.txt` ist eine Kopie des Wikipedia-Artikels
+vom 20.12.2026 (CC BY-SA 4.0). Die Tests prüfen den Leser gegen diesen Stand.

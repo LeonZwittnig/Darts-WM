@@ -15,15 +15,15 @@ describe('WM-Tage', () => {
     expect(d[0]).toBe('2026-12-11');
     expect(d[d.length - 1]).toBe('2027-01-03');
     expect(d).not.toContain('2026-12-24');
-    expect(d).not.toContain('2026-12-27');
-    expect(d).toContain('2026-12-28');
+    expect(d).toContain('2026-12-27');
   });
 
-  it('wählen heute oder den nächstliegenden WM-Tag', () => {
-    expect(defaultDay(Date.UTC(2026, 11, 20, 12))).toBe('2026-12-20');
-    expect(defaultDay(Date.UTC(2026, 11, 25, 12))).toBe('2026-12-28');
-    expect(defaultDay(Date.UTC(2026, 10, 1))).toBe('2026-12-11');
-    expect(defaultDay(Date.UTC(2027, 1, 1))).toBe('2027-01-03');
+  it('wählen heute oder den nächstliegenden Spieltag aus der Liste', () => {
+    const list = ['2026-12-11', '2026-12-20', '2026-12-27', '2027-01-03'];
+    expect(defaultDay(Date.UTC(2026, 11, 20, 12), list)).toBe('2026-12-20');
+    expect(defaultDay(Date.UTC(2026, 11, 25, 12), list)).toBe('2026-12-27');
+    expect(defaultDay(Date.UTC(2026, 10, 1), list)).toBe('2026-12-11');
+    expect(defaultDay(Date.UTC(2027, 1, 1), list)).toBe('2027-01-03');
   });
 });
 
@@ -54,6 +54,20 @@ describe('Spielplan', () => {
     fireEvent.click(screen.getByRole('button', { name: /Nur Favoriten/ }));
     expect(screen.queryByText('Danny Noppert')).toBeNull();
     expect(screen.getByText('Martin Schindler')).toBeTruthy();
+  });
+
+  it('zeigt die Spielnummer und die Startzeit der Session', async () => {
+    ui();
+    expect(await screen.findByText('Nr. 100')).toBeTruthy();
+    expect(screen.getByText('· ab 13:30 Uhr')).toBeTruthy();
+  });
+
+  it('nimmt die Spieltage aus den Daten', async () => {
+    const custom = { ...api, getDays: async () => ['2026-12-27', '2026-12-28'] };
+    render(<FavoritesProvider><Schedule api={custom} now={() => Date.UTC(2026, 11, 25, 12)} /></FavoritesProvider>);
+    const btn = await screen.findByRole('button', { name: /So 27\.12\./ });
+    expect(btn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('button', { name: /Fr 25\.12\./ })).toBeNull();
   });
 
   it('meldet einen Tag ohne Spiele', async () => {

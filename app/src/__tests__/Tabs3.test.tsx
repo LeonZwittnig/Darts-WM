@@ -64,6 +64,13 @@ describe('Turnierbaum', () => {
     expect(screen.getAllByText('Noch offen').length).toBeGreaterThan(0);
   });
 
+  it('zeigt „Termin folgt“ ohne bekannte Startzeit', async () => {
+    const b = await api.getBracket();
+    const custom = { ...api, getBracket: async () => ({ ...b, rounds: b.rounds.map((r) => ({ ...r, matches: r.matches.map((m) => ({ ...m, start: 0, status: 'scheduled' as const })) })) }) };
+    wrap(<Bracket api={custom} />);
+    expect((await screen.findAllByText('Termin folgt')).length).toBeGreaterThan(0);
+  });
+
   it('meldet eine Runde ohne Paarungen', async () => {
     wrap(<Bracket api={api} />);
     await screen.findByText('Rob Cross');

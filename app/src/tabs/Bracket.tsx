@@ -8,7 +8,7 @@ import { MatchLines } from '../components/MatchLines';
 import { fmtDay, fmtTime } from '../format';
 
 const note = (m: Match) =>
-  m.status === 'live' ? 'Live' : m.status === 'finished' ? 'Beendet' : `${fmtDay(m.start)}, ${fmtTime(m.start)} Uhr`;
+  m.status === 'live' ? 'Live' : m.status === 'finished' ? 'Beendet' : m.start ? `${fmtDay(m.start)}, ${fmtTime(m.start)} Uhr` : 'Termin folgt';
 
 export function Bracket(props: { api?: Api }) {
   const api = props.api ?? defaultApi;

@@ -12,7 +12,9 @@ export function Schedule(props: { api?: Api; now?: () => number }) {
   const api = props.api ?? defaultApi;
   const now = props.now ?? Date.now;
   const today = berlinDate(now());
-  const [day, setDay] = useState(() => defaultDay(now()));
+  const dayList = usePoll(() => api.getDays(), null, []).data ?? wmDays();
+  const [picked, setPicked] = useState<string | null>(null);
+  const day = picked ?? defaultDay(now(), dayList);
   const [favOnly, setFavOnly] = useState(false);
   const { favs } = useContext(FavoritesContext);
   const { data, error, lastOk } = usePoll(() => api.getDay(day), day === today ? 60_000 : null, [day]);
@@ -20,7 +22,7 @@ export function Schedule(props: { api?: Api; now?: () => number }) {
 
   useEffect(() => {
     selRef.current?.scrollIntoView?.({ inline: 'center', block: 'nearest' });
-  }, []);
+  }, [dayList.length]);
 
   const sessions = (data?.sessions ?? [])
     .map((s) => ({
@@ -41,12 +43,12 @@ export function Schedule(props: { api?: Api; now?: () => number }) {
   return (
     <div>
       <div class="days">
-        {wmDays().map((d) => {
+        {dayList.map((d) => {
           const { wd, dn, dm } = dayParts(d);
           const isToday = d === today;
           return (
             <button type="button" key={d} class="day" ref={d === day ? selRef : undefined} aria-pressed={d === day}
-              aria-label={`${isToday ? 'Heute, ' : ''}${wd} ${dm}`} onClick={() => setDay(d)}>
+              aria-label={`${isToday ? 'Heute, ' : ''}${wd} ${dm}`} onClick={() => setPicked(d)}>
               <span class="wd">{isToday ? 'Heute' : wd}</span>
               <span class="dn">{dn}</span>
             </button>
@@ -70,7 +72,7 @@ export function Schedule(props: { api?: Api; now?: () => number }) {
             {s.matches.map((m) => (
               <div key={m.id} class={'match' + (m.status === 'live' ? ' live' : '')}>
                 <div class="match-time">
-                  <span class="t">{fmtTime(m.start)}</span>
+                  <span class="t">Nr. {m.id}</span>
                   <span class={'status ' + m.status}>{STATUS_TEXT[m.status]}</span>
                 </div>
                 <MatchLines m={m} favs={favs} />
