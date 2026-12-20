@@ -58,8 +58,17 @@ describe('Spielplan', () => {
 
   it('zeigt die Spielnummer und die Startzeit der Session', async () => {
     ui();
-    expect(await screen.findByText('Nr. 100')).toBeTruthy();
+    expect(await screen.findByText(/^Nr\. 100 · /)).toBeTruthy();
     expect(screen.getByText('· ab 13:30 Uhr')).toBeTruthy();
+  });
+
+  it('hebt den Sieger hervor', async () => {
+    const { container } = ui();
+    await screen.findByText(/^Nr\. 100 · /);
+    const winners = container.querySelectorAll('.line.win');
+    expect(winners.length).toBeGreaterThan(0);
+    expect(winners[0].querySelector('.w svg')).toBeTruthy();
+    expect(screen.getAllByLabelText(/, Sieger$/).length).toBe(winners.length);
   });
 
   it('nimmt die Spieltage aus den Daten', async () => {

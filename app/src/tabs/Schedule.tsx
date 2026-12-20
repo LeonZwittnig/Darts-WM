@@ -7,6 +7,7 @@ import { MatchLines, STATUS_TEXT } from '../components/MatchLines';
 import { STAR_PATH } from '../components/Star';
 import { berlinDate, defaultDay, wmDays } from '../dates';
 import { dayParts, fmtLongDay, fmtTime } from '../format';
+import { ROUND_LABELS } from '../../../shared/api';
 
 export function Schedule(props: { api?: Api; now?: () => number }) {
   const api = props.api ?? defaultApi;
@@ -71,8 +72,8 @@ export function Schedule(props: { api?: Api; now?: () => number }) {
           <div class="matches">
             {s.matches.map((m) => (
               <div key={m.id} class={'match' + (m.status === 'live' ? ' live' : '')}>
-                <div class="match-time">
-                  <span class="t">Nr. {m.id}</span>
+                <div class="match-head">
+                  <span class="match-meta">Nr. {m.id} · {ROUND_LABELS[m.roundKey]}</span>
                   <span class={'status ' + m.status}>{STATUS_TEXT[m.status]}</span>
                 </div>
                 <MatchLines m={m} favs={favs} />
