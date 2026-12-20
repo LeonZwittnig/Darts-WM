@@ -40,9 +40,9 @@ h1, h2, p { margin: 0; }
 /* Kopfbereich */
 .head { background: var(--head); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 20px 18px; flex-shrink: 0; }
 .head-row { display: flex; align-items: center; gap: 8px; }
-.brand { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
 .brand .bull { fill: var(--accent-on-head); stroke: var(--accent-on-head); }
-.venue { margin-left: auto; font-size: 12px; color: var(--sub); }
+.venue { margin-left: auto; white-space: nowrap; font-size: 12px; color: var(--sub); }
 .gear { width: 44px; height: 44px; margin: -10px -12px -10px 0; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
 .head h1 { margin-top: 14px; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
 .head .sub { margin-top: 4px; font-size: 13px; color: var(--sub); }
