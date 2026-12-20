@@ -1,3 +1,5 @@
 import { render } from 'preact';
+import { App } from './App';
+import './styles.css';
 
-render(<div>Darts-WM 2027</div>, document.getElementById('app')!);
+render(<App />, document.getElementById('app')!);
