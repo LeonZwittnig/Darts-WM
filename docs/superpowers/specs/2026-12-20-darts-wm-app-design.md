@@ -128,3 +128,18 @@ Wie in der Vorschau, mit echten Daten:
 - Sofascore blockiert Anfragen aus Rechenzentren (auch Cloudflare). Dann zeigt die App
   den Fehlerhinweis. Ausweichquelle müsste neu besprochen werden.
 - Feldformate von Sofascore sind nicht dokumentiert und können sich ändern.
+
+## Änderung vom 20.12.2026 (nach Prüfung der Datenquellen)
+
+- **Sofascore sperrt automatische Abrufe (HTTP 403).** Die Sperre wird nicht umgangen.
+- **odds-api.io vergibt seit 27.08.2026 keine kostenlosen Schlüssel mehr.**
+- Leons Entscheidung:
+  - **Datenquelle: Wikipedia** (Artikel zur PDC-WM 2027). Kostenlos und für automatische Abrufe erlaubt.
+  - **Reiter Titelchancen entfällt.** Die App hat vier Reiter: Live, Spielplan, Rangliste, Turnierbaum.
+- Folgen:
+  - Kein Zwischenstand während des Spiels (keine Legs, Restpunkte, Statistik), soweit Wikipedia sie nicht führt.
+    Der Live-Reiter zeigt das Match, das laut Spielplan gerade läuft, und die letzten Ergebnisse.
+  - Ergebnisse erscheinen, sobald Freiwillige sie eintragen (meist wenige Minuten nach Spielende).
+  - **Kein Cloudflare Worker mehr** (Claudes Entscheidung): Die Wikipedia-API erlaubt Abrufe direkt aus dem
+    Browser (CORS mit `origin=*`). Die App liest den Artikel selbst und wandelt ihn um. Leon braucht kein Cloudflare-Konto.
+  - Abruf höchstens alle 2 Minuten, ein gemeinsamer Abruf für alle Reiter.
