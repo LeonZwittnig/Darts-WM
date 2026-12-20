@@ -20,11 +20,11 @@ direkt im Browser. Es gibt keinen eigenen Server.
 
 1. Öffne auf GitHub: **Settings → Pages**. Wähle bei **Source** den Eintrag **GitHub Actions**.
 2. Führe den Code auf `main` zusammen. Die Aktion „App auf GitHub Pages veröffentlichen“ startet von selbst.
-3. Die App liegt danach unter: https://leonzwittnig.github.io/darts-wm/
+3. Die App liegt danach unter: https://leonzwittnig.github.io/Darts-WM/
 
 ## App auf dem Android-Handy installieren
 
-1. Öffne https://leonzwittnig.github.io/darts-wm/ in Chrome.
+1. Öffne https://leonzwittnig.github.io/Darts-WM/ in Chrome.
 2. Tippe auf das Menü (⋮) → **Zum Startbildschirm hinzufügen** → **Installieren**.
 3. Starte die App über das neue Icon.
 
@@ -33,7 +33,7 @@ direkt im Browser. Es gibt keinen eigenen Server.
 ```
 npm install
 npm test                    # alle Tests
-npm run dev -w app          # App mit echten Wikipedia-Daten: http://localhost:5173/darts-wm/
+npm run dev -w app          # App mit echten Wikipedia-Daten: http://localhost:5173/Darts-WM/
 npm run dev:mock -w app     # App mit Beispieldaten
 ```
 
