@@ -1,5 +1,8 @@
+import { handle, type Env } from './router';
+import { makeSources } from './sources';
+
 export default {
-  async fetch(): Promise<Response> {
-    return new Response('Darts-WM Worker', { status: 200 });
+  fetch(req: Request, env: Env): Promise<Response> {
+    return handle(req, env, makeSources(env));
   },
 };
