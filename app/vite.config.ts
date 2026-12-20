@@ -32,5 +32,5 @@ export default defineConfig({
       },
     }),
   ],
-  test: { environment: 'jsdom' },
+  test: { environment: 'jsdom', env: { VITE_DATA: 'mock' } },
 });

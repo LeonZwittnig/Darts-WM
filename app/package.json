@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:mock": "VITE_DATA=mock vite",
     "build": "tsc -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run"
