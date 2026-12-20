@@ -1,11 +1,14 @@
 import type { FunctionComponent } from 'preact';
+import type { Api } from '../api';
+
+export interface TabProps { api?: Api; now?: () => number }
 import { Live } from './Live';
 import { Schedule } from './Schedule';
 import { Ranking } from './Ranking';
 import { Odds } from './Odds';
 import { Bracket } from './Bracket';
 
-export interface TabDef { id: string; label: string; title: string; sub: string; icon: string; View: FunctionComponent }
+export interface TabDef { id: string; label: string; title: string; sub: string; icon: string; View: FunctionComponent<TabProps> }
 
 export const TABS: TabDef[] = [
   { id: 'live', label: 'Live', title: 'Live', sub: 'Das laufende Match', View: Live,
